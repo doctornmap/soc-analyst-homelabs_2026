@@ -1,0 +1,21 @@
+title: Privilege Discovery via Whoami
+status: experimental
+description: Detects privilege enumeration using whoami.exe with /priv or /all flags.
+author: doctornmap
+date: 2026-12-20
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\whoami.exe'
+        CommandLine|contains:
+            - '/priv'
+            - '/all'
+    condition: selection
+falsepositives:
+    - Legitimate system administrator checks
+level: low

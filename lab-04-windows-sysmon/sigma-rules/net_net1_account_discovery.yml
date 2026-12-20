@@ -1,0 +1,22 @@
+title: Local Account Discovery via Net or Net1
+status: experimental
+description: Detects local user account enumeration using net.exe or the net1.exe bypass.
+author: doctornmap
+date: 2026-12-20
+tags:
+    - attack.discovery
+    - attack.t1087.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_cli:
+        CommandLine|contains: 'user'
+    condition: selection_img and selection_cli
+falsepositives:
+    - Legitimate system administrator account checks
+level: low
